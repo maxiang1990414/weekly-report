@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>道路试验科可靠性试验周报（第49周 2026.11.23-11.29）</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f0f2f5; color: #1a1a2e; }
+.header { background: linear-gradient(135deg, #1a365d 0%, #2d5a8e 50%, #1a365d 100%); color: white; padding: 32px 40px; }
+.header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.header .subtitle { font-size: 15px; opacity: 0.85; }
+.tabs { display: flex; background: #fff; border-bottom: 2px solid #e2e8f0; padding: 0 40px; position: sticky; top: 0; z-index: 100; }
+.tab { padding: 14px 24px; cursor: pointer; font-size: 15px; font-weight: 500; color: #64748b; border-bottom: 3px solid transparent; transition: all 0.2s; }
+.tab:hover { color: #1a365d; background: #f8fafc; }
+.tab.active { color: #1a365d; border-bottom-color: #1a365d; font-weight: 600; }
+.tab-content { display: none; padding: 30px 40px; }
+.tab-content.active { display: block; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.kpi-card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid; }
+.kpi-card.success { border-left-color: #22c55e; }
+.kpi-card.warning { border-left-color: #f59e0b; }
+.kpi-card.danger { border-left-color: #ef4444; }
+.kpi-card.info { border-left-color: #3b82f6; }
+.kpi-card .label { font-size: 13px; color: #64748b; margin-bottom: 8px; }
+.kpi-card .value { font-size: 32px; font-weight: 700; color: #1a1a2e; }
+.kpi-card .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 24px; }
+.card h2 { font-size: 18px; font-weight: 600; color: #1a365d; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+.card h3 { font-size: 15px; font-weight: 600; color: #334155; margin: 16px 0 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #f1f5f9; color: #475569; font-weight: 600; padding: 10px 12px; text-align: left; border-bottom: 2px solid #e2e8f0; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; }
+tr:hover td { background: #f8fafc; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge-a { background: #fef2f2; color: #dc2626; }
+.badge-b { background: #fff7ed; color: #ea580c; }
+.badge-c { background: #fefce8; color: #ca8a04; }
+.badge-d { background: #f0fdf4; color: #16a34a; }
+.progress-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; min-width: 80px; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+.progress-fill.high { background: #22c55e; }
+.progress-fill.medium { background: #f59e0b; }
+.progress-fill.low { background: #ef4444; }
+.risk-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.risk-high { background: #fef2f2; color: #dc2626; }
+.risk-medium { background: #fff7ed; color: #ea580c; }
+.risk-low { background: #f0fdf4; color: #16a34a; }
+.chart-container { position: relative; max-width: 600px; margin: 0 auto 20px; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.insight-card { background: #f8fafc; border-radius: 8px; padding: 16px; margin-bottom: 12px; border-left: 4px solid #3b82f6; }
+.insight-card .title { font-weight: 600; font-size: 14px; color: #1e293b; margin-bottom: 6px; }
+.insight-card .desc { font-size: 13px; color: #64748b; line-height: 1.6; }
+.urgent-card { background: #fef2f2; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 5px solid #ef4444; }
+.urgent-card .title { font-weight: 700; font-size: 16px; color: #dc2626; margin-bottom: 8px; }
+.urgent-card .items { font-size: 14px; color: #7f1d1d; line-height: 1.8; }
+.focus-card { background: #fff7ed; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 5px solid #f59e0b; }
+.focus-card .title { font-weight: 700; font-size: 16px; color: #ea580c; margin-bottom: 8px; }
+.focus-card .items { font-size: 14px; color: #78350f; line-height: 1.8; }
+.good-card { background: #f0fdf4; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 5px solid #22c55e; }
+.good-card .title { font-weight: 700; font-size: 16px; color: #16a34a; margin-bottom: 8px; }
+.good-card .items { font-size: 14px; color: #14532d; line-height: 1.8; }
+.overdue-alert { background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 2px solid #ef4444; border-radius: 12px; padding: 24px; margin-bottom: 24px; text-align: center; }
+.overdue-alert .number { font-size: 48px; font-weight: 800; color: #dc2626; }
+.overdue-alert .label { font-size: 16px; color: #991b1b; font-weight: 600; }
+.engineer-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.engineer-item { background: #f8fafc; border-radius: 8px; padding: 14px; border: 1px solid #e2e8f0; }
+.engineer-item .name { font-weight: 600; font-size: 14px; color: #1e293b; }
+.engineer-item .detail { font-size: 12px; color: #64748b; margin-top: 4px; }
+.engineer-item .risk { font-size: 11px; margin-top: 6px; }
+@media (max-width: 768px) {
+  .header { padding: 20px; }
+  .tab-content { padding: 20px; }
+  .chart-row { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>道路试验科可靠性试验周报</h1>
+  <div class="subtitle">第49周 | 2026年11月23日 - 2026年11月29日 | 襄阳9台 / 盐城15台</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab(0)">人员效能分析</div>
+  <div class="tab" onclick="switchTab(1)">项目风险分析</div>
+  <div class="tab" onclick="switchTab(2)">周度规范执行趋势</div>
+  <div class="tab" onclick="switchTab(3)">综合结论与建议</div>
+</div>
+
+<!-- Tab 1: 人员效能分析 -->
+<div class="tab-content active" id="tab0">
+  <div class="kpi-row">
+    <div class="kpi-card success">
+      <div class="label">正常开展台数</div>
+      <div class="value">24</div>
+      <div class="sub">襄阳9台 / 盐城15台</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="label">试验暂停台数</div>
+      <div class="value">2</div>
+      <div class="sub">含超期31天以上</div>
+    </div>
+    <div class="kpi-card info">
+      <div class="label">责任工程师数</div>
+      <div class="value">8</div>
+      <div class="sub">付永晨/闫彦朋/王宝国/田雪骜/卢金昌/杨常青/何洪章/未到</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="label">超期31天未解决问题</div>
+      <div class="value">2</div>
+      <div class="sub">需本周重点关注</div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="card">
+      <h2>责任工程师任务分布</h2>
+      <div class="chart-container">
+        <canvas id="engineerChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>工程师风险关联分析</h2>
+      <div class="engineer-list">
+        <div class="engineer-item">
+          <div class="name">付永晨</div>
+          <div class="detail">负责：N51AS-E01 × 2、B31CS × 2</div>
+          <div class="risk"><span class="risk-tag risk-high">高风险</span> 2台暂停，1台超期31天</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">闫彦朋</div>
+          <div class="detail">负责：C37TB-E07、N53TB-M05</div>
+          <div class="risk"><span class="risk-tag risk-medium">中风险</span> 1台暂停12天</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">王宝国</div>
+          <div class="detail">负责：B31CS</div>
+          <div class="risk"><span class="risk-tag risk-low">低风险</span> 正常开展</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">田雪骜</div>
+          <div class="detail">负责：B41VS</div>
+          <div class="risk"><span class="risk-tag risk-low">低风险</span> 样车装车中</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">卢金昌</div>
+          <div class="detail">负责：N50AS-E02、C72KS-F02</div>
+          <div class="risk"><span class="risk-tag risk-high">高风险</span> 1台暂停60天</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">杨常青</div>
+          <div class="detail">负责：N50AB-M05</div>
+          <div class="risk"><span class="risk-tag risk-medium">中风险</span> 暂停12天</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">何洪章</div>
+          <div class="detail">负责：C71KS-M01</div>
+          <div class="risk"><span class="risk-tag risk-low">低风险</span> 任务取消</div>
+        </div>
+        <div class="engineer-item">
+          <div class="name">未到</div>
+          <div class="detail">负责：C37TB-E05</div>
+          <div class="risk"><span class="risk-tag risk-low">低风险</span> 只下场地预算</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>正常开展车辆完整明细表</h2>
+    <table>
+      <thead>
+        <tr><th>VIN</th><th>项目名称</th><th>责任工程师</th><th>基地</th><th>计划开始</th><th>计划完成</th><th>状态</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LNBSC28KXTZ006778</td><td>N51AS-E01</td><td>付永晨</td><td>襄阳</td><td>-</td><td>追加30%PH1防爆胎</td><td><span class="risk-tag risk-medium">追加试验</span></td></tr>
+        <tr><td>LNBRCASK0TB025267</td><td>C37TB-E07</td><td>闫彦朋</td><td>襄阳</td><td>-</td><td>5.30观测点</td><td><span class="risk-tag risk-medium">暂停12天</span></td></tr>
+        <tr><td>LNBSCA3KXTR284288</td><td>B31CS</td><td>王宝国</td><td>襄阳</td><td>-</td><td>4.30观测</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>LNBMC14K4TZ007112</td><td>B41VS</td><td>田雪骜</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">装车中</span></td></tr>
+        <tr><td>LNBMC18KXTZ006623</td><td>N50AS-E02</td><td>卢金昌</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-high">暂停60天</span></td></tr>
+        <tr><td>LNBSC28KXTZ006778</td><td>N51AS-E01</td><td>付永晨</td><td>襄阳</td><td>-</td><td>追加PH1防爆胎</td><td><span class="risk-tag risk-medium">追加试验</span></td></tr>
+        <tr><td>LNBRCASK2TB025285</td><td>C71KS-M01</td><td>何洪章</td><td>襄阳</td><td>-</td><td>6.30观测点</td><td><span class="risk-tag risk-low">任务取消</span></td></tr>
+        <tr><td>-</td><td>N53TB-M05</td><td>闫彦朋</td><td>襄阳</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>N50AB-M05</td><td>杨常青</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-medium">暂停12天</span></td></tr>
+        <tr><td>-</td><td>C72KS-F02</td><td>卢金昌</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>B60VS-F03</td><td>付永晨</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>B41VS</td><td>付永晨</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>B60VS-F03</td><td>付永晨</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>B70KS</td><td>付永晨</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>C71KS-M01</td><td>付永晨</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">正常</span></td></tr>
+        <tr><td>-</td><td>C37TB-E05</td><td>未到</td><td>盐城</td><td>-</td><td>-</td><td><span class="risk-tag risk-low">仅预算</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>人员效能智能洞察</h2>
+    <div class="insight-card">
+      <div class="title">⚠️ 付永晨负荷过重</div>
+      <div class="desc">负责6台车（N51AS-E01 × 2、B31CS × 2、B60VS-F03 × 2、B41VS、B70KS、C71KS-M01），其中2台处于暂停状态，建议评估是否需要重新分配。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">⚠️ 卢金昌 - 超期60天风险</div>
+      <div class="desc">N50AS-E02（LNBMC18KXTZ006623）因项目缺件无法交付，已暂停60天。建议与项目组确认第二批试验交付时间节点。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">📊 跨基地协调风险</div>
+      <div class="desc">襄阳9台 vs 盐城15台，盐城占比58%。盐城基地暂停台数较多，需关注基地间资源调配效率。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">📊 双车并行风险</div>
+      <div class="desc">付永晨同时负责N51AS-E01两台车的追加试验，需关注防爆胎专项与常规试验的资源冲突。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tab 2: 项目风险分析 -->
+<div class="tab-content" id="tab1">
+  <div class="kpi-row">
+    <div class="kpi-card danger">
+      <div class="label">A类问题</div>
+      <div class="value">2</div>
+      <div class="sub">电驱总成失效 / 转向泵故障</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="label">B类问题</div>
+      <div class="value">4</div>
+      <div class="sub">异响/抖动/指示灯异常</div>
+    </div>
+    <div class="kpi-card info">
+      <div class="label">C类问题</div>
+      <div class="value">9</div>
+      <div class="sub">本周新增</div>
+    </div>
+    <div class="kpi-card success">
+      <div class="label">D类问题</div>
+      <div class="value">1</div>
+      <div class="sub">轻微问题</div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="card">
+      <h2>TIR问题等级分布</h2>
+      <div class="chart-container">
+        <canvas id="tirLevelChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>软硬件问题占比</h2>
+      <div class="chart-container">
+        <canvas id="hwSwChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>AB类重点问题明细</h2>
+    <table>
+      <thead>
+        <tr><th>TIR编号</th><th>项目代号</th><th>车辆VIN</th><th>问题等级</th><th>故障时间</th><th>故障名称</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>X81KS-1368</td><td>X81KS</td><td>LNBMDN2KXTSA01155</td><td><span class="badge badge-b">B</span></td><td>2026-11-24</td><td>车辆正常行驶过程中右侧滑门前顶部区域异响</td></tr>
+        <tr><td>X81KS-1367</td><td>X81KS</td><td>LNBMDN2KXTSA01155</td><td><span class="badge badge-b">B</span></td><td>2026-11-24</td><td>最高车速前机舱盖剧烈抖动</td></tr>
+        <tr><td>X90KS-1592</td><td>X90KS</td><td>LNBRCE3KXTSA01129</td><td><span class="badge badge-b">B</span></td><td>2026-11-27</td><td>急加速过程底盘前部动力传动系统异响</td></tr>
+        <tr><td>N60AS-F19-940</td><td>N60AS-F19</td><td>LNBMCE2K1TZ006946</td><td><span class="badge badge-a">A</span></td><td>2026-11-26</td><td>样车行驶过程中动力丢失</td></tr>
+        <tr><td>X90KS-1591</td><td>X90KS</td><td>LNBRCE3KXTSA01129</td><td><span class="badge badge-b">B</span></td><td>2026-11-27</td><td>急加速过程底盘前部动力传动系统异响</td></tr>
+        <tr><td>X81KS-1366</td><td>X81KS</td><td>LNBMDE2K6TSA79254</td><td><span class="badge badge-b">B</span></td><td>2026-11-24</td><td>仪表"前方碰撞预警故障指示灯"持续常亮</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>项目问题占比总览</h2>
+    <table>
+      <thead>
+        <tr><th>项目代码</th><th>已关闭</th><th>已关闭占比</th><th>未解决</th><th>未解决占比</th><th>废弃</th><th>废弃占比</th><th>风险评级</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>B31CS-E01</td><td>0</td><td>0.0%</td><td>1</td><td>100.0%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-high">高</span></td></tr>
+        <tr><td>B50CS</td><td>0</td><td>0.0%</td><td>2</td><td>100.0%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-high">高</span></td></tr>
+        <tr><td>N60AS-C21</td><td>0</td><td>0.0%</td><td>1</td><td>100.0%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-high">高</span></td></tr>
+        <tr><td>927</td><td>7</td><td>23.3%</td><td>21</td><td>70.0%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-high">高</span></td></tr>
+        <tr><td>C72KS</td><td>3</td><td>30.0%</td><td>6</td><td>60.0%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-medium">中</span></td></tr>
+        <tr><td>B40L-M54</td><td>8</td><td>44.4%</td><td>10</td><td>55.6%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-medium">中</span></td></tr>
+        <tr><td>B81VS</td><td>6</td><td>30.0%</td><td>11</td><td>55.0%</td><td>0</td><td>0.0%</td><td><span class="risk-tag risk-medium">中</span></td></tr>
+        <tr><td>C37TB-C09</td><td>1</td><td>10.0%</td><td>4</td><td>40.0%</td><td>3</td><td>30.0%</td><td><span class="risk-tag risk-medium">中</span></td></tr>
+        <tr><td>B30X-万里扬</td><td>1</td><td>33.3%</td><td>1</td><td>33.3%</td><td>1</td><td>33.3%</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>N53TB-C01</td><td>1</td><td>16.7%</td><td>2</td><td>33.3%</td><td>1</td><td>16.7%</td><td><span class="risk-tag risk-low">低</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>软硬件问题占比明细</h2>
+    <table>
+      <thead>
+        <tr><th>项目代码</th><th>硬件问题</th><th>已关闭硬件</th><th>关闭率</th><th>软件问题</th><th>已关闭软件</th><th>关闭率</th><th>AB类</th><th>已关闭AB</th><th>关闭率</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>927</td><td>22</td><td>5</td><td>22.7%</td><td>8</td><td>2</td><td>25.0%</td><td>14</td><td>5</td><td>35.7%</td></tr>
+        <tr><td>B30X</td><td>4</td><td>1</td><td>25.0%</td><td>0</td><td>0</td><td>-</td><td>2</td><td>1</td><td>50.0%</td></tr>
+        <tr><td>B30X-C10</td><td>0</td><td>0</td><td>-</td><td>2</td><td>1</td><td>50.0%</td><td>4</td><td>3</td><td>75.0%</td></tr>
+        <tr><td>B30X-E12</td><td>1</td><td>1</td><td>100.0%</td><td>2</td><td>1</td><td>50.0%</td><td>1</td><td>0</td><td>0.0%</td></tr>
+        <tr><td>B30X-F09</td><td>1</td><td>0</td><td>0.0%</td><td>1</td><td>0</td><td>0.0%</td><td>2</td><td>0</td><td>0.0%</td></tr>
+        <tr><td>B30X-M08</td><td>0</td><td>0</td><td>-</td><td>2</td><td>0</td><td>0.0%</td><td>8</td><td>0</td><td>0.0%</td></tr>
+        <tr><td>B30X-万里扬</td><td>4</td><td>3</td><td>75.0%</td><td>5</td><td>1</td><td>20.0%</td><td>0</td><td>0</td><td>-</td></tr>
+        <tr><td>B31CS</td><td>0</td><td>0</td><td>-</td><td>1</td><td>0</td><td>0.0%</td><td>1</td><td>0</td><td>0.0%</td></tr>
+        <tr><td>B31CS-E01</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>3</td><td>1</td><td>33.3%</td></tr>
+        <tr><td>B40L-M54</td><td>0</td><td>0</td><td>-</td><td>2</td><td>0</td><td>0.0%</td><td>1</td><td>0</td><td>0.0%</td></tr>
+        <tr><td><b>合计</b></td><td><b>155</b></td><td><b>91</b></td><td><b>58.7%</b></td><td><b>69</b></td><td><b>43</b></td><td><b>62.3%</b></td><td><b>64</b></td><td><b>38</b></td><td><b>59.4%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>项目风险智能洞察</h2>
+    <div class="insight-card">
+      <div class="title">🔴 N60AS-F19 动力丢失（A类）</div>
+      <div class="desc">样车行驶过程中动力丢失，属严重安全问题。建议立即暂停该车辆试验，组织专项分析会议，确认根因后方可恢复。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🔴 927项目未解决问题占比70%</div>
+      <div class="desc">927项目共30个问题，21个未解决，关闭率仅23.3%。需加大问题闭环力度，建议每周专项跟进。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🟠 X81KS 本周集中爆发3个B类问题</div>
+      <div class="desc">同一车辆（LNBMDN2KXTSA01155）出现侧滑门异响和前机舱盖抖动，建议检查车身结构件紧固状态。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🟠 B30X-M08 AB类问题关闭率0%</div>
+      <div class="desc">8个AB类问题全部未关闭，需重点关注并制定专项关闭计划。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tab 3: 周度规范执行趋势 -->
+<div class="tab-content" id="tab2">
+  <div class="card">
+    <h2>各项目单日计划完成率</h2>
+    <div class="chart-container" style="max-width:800px;">
+      <canvas id="completionChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="card">
+      <h2>热浸偏差分布</h2>
+      <div class="chart-container">
+        <canvas id="heatSoakChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>慢充偏差分布</h2>
+      <div class="chart-container">
+        <canvas id="slowChargeChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>试验计划执行情况统计</h2>
+    <table>
+      <thead>
+        <tr><th>项目名称</th><th>计划开始</th><th>实际开始</th><th>计划结束</th><th>实际结束</th><th>开始达成率</th><th>结束达成率</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>B40L</td><td>0</td><td>0</td><td>1</td><td>1</td><td>-</td><td><span class="risk-tag risk-low">100%</span></td></tr>
+        <tr><td>C52X-E15</td><td>1</td><td>0</td><td>0</td><td>0</td><td><span class="risk-tag risk-high">0%</span></td><td>-</td></tr>
+        <tr><td>C71KS-M01</td><td>1</td><td>0</td><td>0</td><td>0</td><td><span class="risk-tag risk-high">0%</span></td><td>-</td></tr>
+        <tr><td>N51AS-M02</td><td>0</td><td>0</td><td>1</td><td>1</td><td>-</td><td><span class="risk-tag risk-low">100%</span></td></tr>
+        <tr><td>N53TB-C01</td><td>0</td><td>0</td><td>0</td><td>1</td><td>-</td><td><span class="risk-tag risk-low">超额</span></td></tr>
+        <tr><td>N60AS-F19</td><td>1</td><td>0</td><td>0</td><td>0</td><td><span class="risk-tag risk-high">0%</span></td><td>-</td></tr>
+        <tr><td><b>合计</b></td><td><b>3</b></td><td><b>0</b></td><td><b>2</b></td><td><b>3</b></td><td><b style="color:#dc2626;">0%</b></td><td><b style="color:#16a34a;">150%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>执行规范详细数据</h2>
+    <table>
+      <thead>
+        <tr><th>项目代号</th><th>周度</th><th>计划完成率</th><th>进度</th><th>暂停天数</th><th>热浸偏差</th><th>慢充偏差</th><th>风险评级</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>B30X（燃油）</td><td>48</td><td>114%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:100%"></div></div></td><td>0</td><td>12</td><td>0</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>B31CS-E04</td><td>48</td><td>100%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:100%"></div></div></td><td>0</td><td>30</td><td>0</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>B50CS</td><td>48</td><td>89%</td><td><div class="progress-bar"><div class="progress-fill medium" style="width:89%"></div></div></td><td>0</td><td>0</td><td>1</td><td><span class="risk-tag risk-medium">中</span></td></tr>
+        <tr><td>B70KS</td><td>48</td><td>108%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:100%"></div></div></td><td>0</td><td>25</td><td>1</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>B81VS</td><td>48</td><td>131%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:100%"></div></div></td><td>0</td><td>0</td><td>1</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>C37TB-C09</td><td>47</td><td>110%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:100%"></div></div></td><td>0</td><td>2</td><td>2</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>C66TB-Z04</td><td>48</td><td>98%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:98%"></div></div></td><td>0</td><td>12</td><td>0</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>N53TB</td><td>47</td><td>58%</td><td><div class="progress-bar"><div class="progress-fill low" style="width:58%"></div></div></td><td>0</td><td>4</td><td>-1</td><td><span class="risk-tag risk-high">高</span></td></tr>
+        <tr><td>N60AS-C20</td><td>47</td><td>294%</td><td><div class="progress-bar"><div class="progress-fill high" style="width:100%"></div></div></td><td>0</td><td>35</td><td>0</td><td><span class="risk-tag risk-low">低</span></td></tr>
+        <tr><td>N60AS-F19</td><td>48</td><td>38%</td><td><div class="progress-bar"><div class="progress-fill low" style="width:38%"></div></div></td><td>0</td><td>19</td><td>2</td><td><span class="risk-tag risk-high">高</span></td></tr>
+        <tr><td>X81KS</td><td>47</td><td>58%</td><td><div class="progress-bar"><div class="progress-fill low" style="width:58%"></div></div></td><td>0</td><td>0</td><td>0</td><td><span class="risk-tag risk-high">高</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>规范执行趋势智能洞察</h2>
+    <div class="insight-card">
+      <div class="title">🔴 N60AS-F19 完成率仅38%</div>
+      <div class="desc">受动力丢失A类问题影响，该车辆试验进度严重滞后。热浸偏差19次、慢充偏差2次，需制定追赶计划。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🔴 N53TB 完成率58%</div>
+      <div class="desc">低于目标值，需排查是否存在资源不足或试验条件不满足的情况。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🔴 X81KS 完成率58%</div>
+      <div class="desc">本周集中出现3个B类问题影响试验进度，建议问题解决后加速追赶。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🟢 B81VS 完成率131%（超额）</div>
+      <div class="desc">表现优秀，试验进度超前，可作为标杆项目参考。</div>
+    </div>
+    <div class="insight-card">
+      <div class="title">🟢 上周试验计划开始达成率0%</div>
+      <div class="desc">计划开始3台实际开始0台，需分析原因（样车未到位/试验条件不满足等），改进下周计划准确性。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tab 4: 综合结论与建议 -->
+<div class="tab-content" id="tab3">
+  <div class="overdue-alert">
+    <div class="number">2</div>
+    <div class="label">超31天未解决问题（A/B/C/D类合计）</div>
+    <p style="margin-top:12px;font-size:14px;color:#7f1d1d;">需本周内重点跟进闭环</p>
+  </div>
+
+  <div class="urgent-card">
+    <div class="title">🔴 紧急事项（本周需处理）</div>
+    <div class="items">
+      1. <b>N60AS-F19 动力丢失（A类）</b>：样车行驶过程中动力丢失，建议立即暂停试验并组织专项分析<br>
+      2. <b>927项目</b>：21个未解决问题，关闭率仅23.3%，需制定专项关闭计划<br>
+      3. <b>N50AS-E02 暂停60天</b>：项目缺件无法交付，需与项目组确认第二批试验交付节点<br>
+      4. <b>上周计划开始达成率0%</b>：计划3台实际0台，需排查原因并改进计划准确性<br>
+      5. <b>超31天未解决问题2项</b>：需本周内完成闭环
+    </div>
+  </div>
+
+  <div class="focus-card">
+    <div class="title">🟠 重点关注（下周跟进）</div>
+    <div class="items">
+      1. <b>X81KS</b>：本周3个B类问题集中爆发，需检查车身结构件紧固状态，问题解决后加速追赶（完成率58%）<br>
+      2. <b>N53TB</b>：完成率58%偏低，需排查资源或条件问题<br>
+      3. <b>B30X-M08</b>：8个AB类问题关闭率0%，需制定专项关闭计划<br>
+      4. <b>付永晨</b>：负责6台车负荷过重，建议评估重新分配<br>
+      5. <b>B31CS-E01/B50CS/N60AS-C21</b>：未解决问题占比100%，需加速闭环
+    </div>
+  </div>
+
+  <div class="good-card">
+    <div class="title">🟢 表现良好（继续保持）</div>
+    <div class="items">
+      1. <b>B81VS</b>：完成率131%，试验进度超前<br>
+      2. <b>N60AS-C20</b>：完成率294%，大幅超额完成<br>
+      3. <b>B30X（燃油）</b>：完成率114%，表现稳定<br>
+      4. <b>上周实际结束3台</b>：超过计划结束2台，收尾工作高效<br>
+      5. <b>AB类问题总数控制</b>：本周A类2项B类4项，整体可控
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>核心风险摘要</h2>
+    <table>
+      <thead>
+        <tr><th>风险项</th><th>风险等级</th><th>影响范围</th><th>建议措施</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>N60AS-F19 动力丢失</td><td><span class="risk-tag risk-high">高</span></td><td>车辆安全/项目进度</td><td>立即暂停，专项分析</td></tr>
+        <tr><td>927项目问题积压</td><td><span class="risk-tag risk-high">高</span></td><td>项目交付</td><td>每周专项跟进，加速闭环</td></tr>
+        <tr><td>计划开始达成率0%</td><td><span class="risk-tag risk-high">高</span></td><td>计划可信度</td><td>排查原因，改进计划流程</td></tr>
+        <tr><td>付永晨负荷过重</td><td><span class="risk-tag risk-medium">中</span></td><td>人员效能</td><td>评估重新分配</td></tr>
+        <tr><td>X81KS 问题集中</td><td><span class="risk-tag risk-medium">中</span></td><td>项目进度</td><td>检查车身结构，加速追赶</td></tr>
+        <tr><td>N50AS-E02 超期60天</td><td><span class="risk-tag risk-medium">中</span></td><td>资源占用</td><td>确认交付节点</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.tab-content').forEach((c,i) => c.classList.toggle('active', i===idx));
+  // Initialize charts when tab becomes visible
+  if (idx === 0) initTab0Charts();
+  if (idx === 1) initTab1Charts();
+  if (idx === 2) initTab2Charts();
+}
+
+const colors = { blue:'#3b82f6', red:'#ef4444', orange:'#f59e0b', green:'#22c55e', purple:'#8b5cf6', gray:'#94a3b8' };
+
+function initTab0Charts() {
+  if (window._tab0Init) return;
+  window._tab0Init = true;
+  new Chart(document.getElementById('engineerChart'), {
+    type: 'bar',
+    data: {
+      labels: ['付永晨','闫彦朋','王宝国','田雪骜','卢金昌','杨常青','何洪章','未到'],
+      datasets: [{
+        label: '负责台数',
+        data: [6, 2, 1, 1, 2, 1, 1, 1],
+        backgroundColor: ['#ef4444','#f59e0b','#22c55e','#22c55e','#ef4444','#f59e0b','#3b82f6','#3b82f6'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+}
+
+function initTab1Charts() {
+  if (window._tab1Init) return;
+  window._tab1Init = true;
+  new Chart(document.getElementById('tirLevelChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['A类','B类','C类','D类'],
+      datasets: [{ data: [2, 4, 9, 1], backgroundColor: [colors.red, colors.orange, '#eab308', colors.green], borderWidth: 2 }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+  });
+  new Chart(document.getElementById('hwSwChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['硬件问题(155)','软件问题(69)'],
+      datasets: [{ data: [155, 69], backgroundColor: [colors.blue, colors.purple], borderWidth: 2 }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+  });
+}
+
+function initTab2Charts() {
+  if (window._tab2Init) return;
+  window._tab2Init = true;
+  const projects = ['B30X','B31CS-E04','B50CS','B70KS','B81VS','C37TB-C09','C66TB-Z04','N53TB','N60AS-C20','N60AS-F19','X81KS'];
+  const rates = [114, 100, 89, 108, 131, 110, 98, 58, 294, 38, 58];
+  const barColors = rates.map(r => r >= 100 ? colors.green : r >= 80 ? colors.orange : colors.red);
+  new Chart(document.getElementById('completionChart'), {
+    type: 'bar',
+    data: {
+      labels: projects,
+      datasets: [{ label: '计划完成率(%)', data: rates, backgroundColor: barColors, borderRadius: 4 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, max: 320, title: { display: true, text: '完成率(%)' } } }
+    }
+  });
+  const heatData = [12, 30, 0, 25, 0, 2, 12, 4, 35, 19, 0];
+  new Chart(document.getElementById('heatSoakChart'), {
+    type: 'bar',
+    data: { labels: projects, datasets: [{ label: '热浸偏差(次)', data: heatData, backgroundColor: colors.orange, borderRadius: 4 }] },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+  const slowData = [0, 0, 1, 1, 1, 2, 0, -1, 0, 2, 0];
+  new Chart(document.getElementById('slowChargeChart'), {
+    type: 'bar',
+    data: { labels: projects, datasets: [{ label: '慢充偏差(次)', data: slowData, backgroundColor: colors.blue, borderRadius: 4 }] },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+  });
+}
+
+// Initialize first tab charts on load
+initTab0Charts();
+</script>
+</body>
+</html>
